@@ -45,6 +45,14 @@ int main() {
     app().registerHandler("/users",
         [](const HttpRequestPtr& req, std::function<void(const HttpResponsePtr&)>&& callback) {
             auto body = req->getJsonObject();
+            if (!body) {
+                Json::Value error;
+                error["error"] = "Invalid or missing JSON body";
+                auto resp = HttpResponse::newHttpJsonResponse(error);
+                resp->setStatusCode(k400BadRequest);
+                callback(resp);
+                return;
+            }
             Json::Value json;
             json["id"] = 1;
             json["name"] = (*body)["name"];
@@ -57,6 +65,14 @@ int main() {
     app().registerHandler("/users/{id}",
         [](const HttpRequestPtr& req, std::function<void(const HttpResponsePtr&)>&& callback, int id) {
             auto body = req->getJsonObject();
+            if (!body) {
+                Json::Value error;
+                error["error"] = "Invalid or missing JSON body";
+                auto resp = HttpResponse::newHttpJsonResponse(error);
+                resp->setStatusCode(k400BadRequest);
+                callback(resp);
+                return;
+            }
             Json::Value json;
             json["id"] = id;
             json["name"] = (*body)["name"];
@@ -101,6 +117,14 @@ int main() {
     app().registerHandler("/posts",
         [](const HttpRequestPtr& req, std::function<void(const HttpResponsePtr&)>&& callback) {
             auto body = req->getJsonObject();
+            if (!body) {
+                Json::Value error;
+                error["error"] = "Invalid or missing JSON body";
+                auto resp = HttpResponse::newHttpJsonResponse(error);
+                resp->setStatusCode(k400BadRequest);
+                callback(resp);
+                return;
+            }
             Json::Value json;
             json["id"] = 1;
             json["userId"] = (*body)["userId"];

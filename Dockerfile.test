@@ -1,0 +1,16 @@
+FROM drogonframework/drogon AS build
+
+# Install Google Test
+RUN apt-get update && apt-get install -y libgtest-dev cmake && \
+    cd /usr/src/gtest && \
+    cmake . && make && \
+    cp lib/*.a /usr/lib/ && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY CMakeLists.txt main.cpp ./
+COPY tests/ tests/
+
+RUN cmake -B build -DBUILD_TESTS=ON && cmake --build build
+
+CMD ["./build/integration_tests"]

@@ -24,3 +24,6 @@ Makefile
 # OS files
 .DS_Store
 Thumbs.db
+
+# Claude Code
+.claude/
